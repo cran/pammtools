@@ -1,9 +1,9 @@
-a189a9e2df525edae7cb4697bcccd667 *DESCRIPTION
+d60062de5d6dda167ad24fc1e3366b8f *DESCRIPTION
 ca61e01cf34f5d70bd57b9a4a30d24ec *LICENSE
 9ca66374a08fc4cf0becb02c0a7a9963 *NAMESPACE
-1a6ec2e7be75d55a7776a7558364788f *NEWS.md
-4f6181a9e630f0610838ddaa709de0ac *R/add-functions.R
-43cc1970c55770d2fa8f62407e5476be *R/as-ped.R
+1f8ac4a6ba3308f41b497dd7ce81d6ea *NEWS.md
+d7d093b6edbe54c6f4527ce6b6af07cb *R/add-functions.R
+c91d0a99f9bb2d199abd5bc27d8893f3 *R/as-ped.R
 3f61ce9f39da484d22810b28220b40d3 *R/convenience-plots.R
 e62e60832866bef26221ccb2ddefc778 *R/cumulative-coefficient.R
 67fe16331ac73ea62440316cf7c82253 *R/cumulative-effect.R
@@ -11,7 +11,7 @@ e62e60832866bef26221ccb2ddefc778 *R/cumulative-coefficient.R
 35e143b1895415a20832e1b2a3456f91 *R/formula-specials.R
 fd88f3ad167d200070cdaaf5e5c1df95 *R/formula-utils.R
 078062e22a0c6cec0bc52e6f81b5be03 *R/geom-hazard.R
-3850b9b0d783d1231ec918c3a069bf78 *R/get-cut-points.R
+6bb67b243ebee7330ece4ac62a3171af *R/get-cut-points.R
 17188fb86f8087f5186b840938b43941 *R/get-terms.R
 a86c8565698f5ea9dd62503b46826686 *R/ggplot-extensions.R
 6db0c91c3a5a35fce4b7ed07b389649b *R/helpers.R
@@ -21,7 +21,7 @@ a86c8565698f5ea9dd62503b46826686 *R/ggplot-extensions.R
 0b78d666eacdc1bc4714f128e6ad42af *R/model-evaluation.R
 d0bd9597f1e97e02663125b582a27d81 *R/multi-state-helpers.R
 14e6452e0ff1451603e218420b3a36c7 *R/nest-utils.R
-34fe463bb7b08f4959c41edab3220532 *R/pammfit.R
+f374a6eab2f5f8a8a0cb8cf19396e3ec *R/pammfit.R
 1c06fca42dfd551e6376476c752d5551 *R/pammtools.R
 e8e0f7338e175f88c710ef13a37ad09a *R/penalized-lag-lead.R
 0b6ba5a799164b7d9dce91e962c4987e *R/predict.R
@@ -35,7 +35,7 @@ c3686f8fb61239ca8545448687f590e4 *R/tidyverse-methods.R
 8d2487dbf45064f33b08e5a80830b68e *R/utils-pipe.R
 d1e5a78d24b84f3ed026ff8710e51cd1 *R/viz-elra.R
 8ad607642ea70bc4db3c00d2cd3dd427 *R/warnings.R
-0e7ed45e025eddd0fb33d4473a1e1040 *R/zzz.R
+265fed722b80b9bd277252760ad8c5b7 *R/zzz.R
 addb10cd984000d323a509cf3561940e *README.md
 6ae12af754ce37cd2f4b660aadcb8d29 *data/daily.rda
 35c1e5c5a412c5b0852e7a2d96c52b82 *data/patient.rda
@@ -50,7 +50,7 @@ c1232b509c0fc5e933077136f56473e5 *man/add_surv_prob.Rd
 a35cc185f797ade470e55dcc852ec66d *man/add_tdc.Rd
 cd4c8fd5da08daf7a7f3d827612a49e4 *man/add_term.Rd
 c653ac915c98ae3e2b60f6ee0312ff6d *man/add_trans_ci.Rd
-e68d3e2971bdac1f67608b4d5fa3f046 *man/add_trans_prob.Rd
+839e16ecd8fe5e1154c9439abfa991b9 *man/add_trans_prob.Rd
 f23b8c6d7b7981dd7127565ae085fd64 *man/as.data.frame.crps.Rd
 aed69158e6eb980b756f7de35a76d808 *man/as_ped.Rd
 5e7315f0892e1d1c38232553d818b409 *man/as_ped_cr.Rd
@@ -65,8 +65,8 @@ f318647d52f86416c7faeb5dab14d1fe *man/cumulative_coefficient.Rd
 f030bbfa43e833a62b529713607fa689 *man/figures/logo.png
 f8939a28334b642fe86bd05bcb446648 *man/formula_helpers.Rd
 7cc6d16e99e7068d1de227603dfa6c57 *man/from_to_pairs.Rd
-634413b4f181590ae46087fab854cbfc *man/geom_hazard.Rd
-287a389c45b27eff0850fef1b7c3826b *man/geom_stepribbon.Rd
+9dbc97cd8e3ff22f201c1f7b592602cf *man/geom_hazard.Rd
+0c9bd66e487c5e12d6b6752b2952efb8 *man/geom_stepribbon.Rd
 25569eb3e5aaca58499ed937084c0e11 *man/get_cif.Rd
 fadfa1885b2dbe4efaa22173e833d422 *man/get_cumu_eff.Rd
 381247c6aa47ff3872dce3b0bd2d0395 *man/get_cumu_hazard.Rd
@@ -106,7 +106,7 @@ f1be9377952f78dfbef1833a16bc902c *man/make_X.Rd
 1f7896a1b866ff9ae89ba35be7c7b6f1 *man/pipe.Rd
 7245d5d20f2e6f1e0ce0545ae9205212 *man/predictSurvProb.pamm.Rd
 5e2b14eba50f994b1f2a794a74ed3174 *man/prep_concurrent.Rd
-2d1d51d569670a1675aaf63d6711a15c *man/rpexp.Rd
+02f56e86b9aeef5e5a554a0e2ffe55b7 *man/rpexp.Rd
 5aaf7619714262912c7d7594e654ce46 *man/sample_info.Rd
 45436d54473cce841a87f376ef0f8c89 *man/seq_range.Rd
 c4f365e8532c585205b5315f09576c5f *man/sim_pexp.Rd
@@ -125,8 +125,8 @@ d7bd704f2980cd65464de3983b18ffb3 *man/tidy_smooth.Rd
 3aab2351d93a7b720b7ae7ee33e47343 *man/warn_about_new_time_points.Rd
 f6d8b6178d9612ee164718b2d9eb8afe *man/warn_about_new_time_points.glm.Rd
 d2e4d5c85f2bb9eb08e44d7d223f6e92 *tests/testthat.R
-539fe519fdda3eb3f0e430ecfdf9d688 *tests/testthat/test-add-functions.R
-3944f0fa2ad7222b8c92d8af52be5c80 *tests/testthat/test-as-ped-cr.R
+01cf071b73f86cf21c449d986308f340 *tests/testthat/test-add-functions.R
+26641a7b66772267a8022787cbc37c3d *tests/testthat/test-as-ped-cr.R
 83b9448c1a0573fd93d4dda13983501b *tests/testthat/test-as-ped.R
 846b652972194986e4164f52b9bae284 *tests/testthat/test-cumulative-coefficients.R
 1f05eb2391bc18f7eb3bf5be43da51bb *tests/testthat/test-cumulative-effect.R
@@ -135,7 +135,7 @@ e53614a6934375607abe9d93e2359e59 *tests/testthat/test-interval-functions.R
 2be39683ae16103c3c4f133013d1c248 *tests/testthat/test-mgcv-convenience.R
 8f2eb7710ad4cc642fb539e1a8f382c8 *tests/testthat/test-model-evaluation.R
 98422ad4efe99c9289fbc8a60d45e91a *tests/testthat/test-newdata.R
-0873c6c18bcb7e813660f5d3011f0846 *tests/testthat/test-pamm-fit.R
+65d8977408412b2ae9516b1daef1bca2 *tests/testthat/test-pamm-fit.R
 b3ea56865f02e1cf560fee6b75c848d7 *tests/testthat/test-predict-functions.R
 f48cb63b9e6bd2fdace8cc66485e6f87 *tests/testthat/test-simple-transform.R
 55a7c2a950c832360f7da787c846f6d7 *tests/testthat/test-simulation.R
