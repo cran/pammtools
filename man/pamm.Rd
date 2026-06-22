@@ -31,12 +31,14 @@ which \code{gam} is called.}
 
 \item{...}{Further arguments passed to \code{engine}.}
 
-\item{trafo_args}{A named list. If data is not in PED format, \code{as_ped}
-will be called internally with arguments provided in \code{trafo_args}.}
+\item{trafo_args}{\strong{Deprecated.} A named list passed to \code{as_ped}
+for inline data transformation. Convert your data with \code{as_ped()} before
+calling \code{pamm()} instead.}
 
 \item{engine}{Character name of the function that will be called to fit the
-model. The intended entries are either \code{"gam"} or \code{"bam"}
-(both from package \code{mgcv}).}
+model. The intended entries are \code{"gam"} or \code{"bam"}
+(both from package \code{mgcv}) or \code{"scam"} (from package \code{scam},
+for shape-constrained PAMMs, e.g. monotone baseline hazards).}
 
 \item{x}{Any R object.}
 
@@ -54,11 +56,9 @@ ped <- tumor[1:100, ] \%>\%
  as_ped(Surv(days, status) ~ complications, cut = seq(0, 3000, by = 50))
 pam <- pamm(ped_status ~ s(tend) + complications, data = ped)
 summary(pam)
-## Alternatively
-pamm(
- ped_status ~ s(tend) + complications,
- data = tumor[1:100, ],
-trafo_args = list(formula = Surv(days, status)~complications))
+## Deprecated: trafo_args inline transformation (use as_ped() instead)
+# ped2 <- as_ped(tumor[1:100, ], Surv(days, status) ~ complications)
+# pamm(ped_status ~ s(tend) + complications, data = ped2)
 }
 \seealso{
 \code{\link[mgcv]{gam}}

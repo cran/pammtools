@@ -12,16 +12,26 @@ get_cif(newdata, object, ...)
   object,
   ci,
   time_var,
+  interval_length = "intlen",
   alpha,
   nsim,
   cause_var,
-  coefs,
-  V,
-  sim_coef_mat,
   ...
 )
 }
+\arguments{
+\item{newdata}{A data frame of new observations, typically created via
+\code{\link[=make_newdata]{make_newdata()}}.}
+
+\item{object}{A fitted model object. The method is dispatched on this
+argument.}
+
+\item{...}{Additional arguments passed to the respective method.}
+}
+\value{
+A data frame with CIF estimates appended.
+}
 \description{
-Calculate CIF for one cause
+Internal generic dispatching CIF calculation based on the model class.
 }
 \keyword{internal}

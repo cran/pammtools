@@ -8,12 +8,10 @@ repam <- function(x) {
 }
 
 append_ped_attr <- function(pamm, ped) {
-
   attr_ped <- ped_attr(ped)
   pamm[["attr_ped"]] <- attr_ped
 
   pamm
-
 }
 
 
@@ -27,11 +25,13 @@ append_ped_attr <- function(pamm, ped) {
 #'
 #' @inheritParams mgcv::gam
 #' @param ... Further arguments passed to \code{engine}.
-#' @param trafo_args A named list. If data is not in PED format, \code{as_ped}
-#' will be called internally with arguments provided in \code{trafo_args}.
+#' @param trafo_args \strong{Deprecated.} A named list passed to \code{as_ped}
+#' for inline data transformation. Convert your data with \code{as_ped()} before
+#' calling \code{pamm()} instead.
 #' @param engine Character name of the function that will be called to fit the
-#' model. The intended entries are either \code{"gam"} or \code{"bam"}
-#' (both from package \code{mgcv}).
+#' model. The intended entries are \code{"gam"} or \code{"bam"}
+#' (both from package \code{mgcv}) or \code{"scam"} (from package \code{scam},
+#' for shape-constrained PAMMs, e.g. monotone baseline hazards).
 #' @import mgcv
 #' @importFrom stats poisson
 #' @rdname pamm
@@ -41,35 +41,52 @@ append_ped_attr <- function(pamm, ped) {
 #'  as_ped(Surv(days, status) ~ complications, cut = seq(0, 3000, by = 50))
 #' pam <- pamm(ped_status ~ s(tend) + complications, data = ped)
 #' summary(pam)
-#' ## Alternatively
-#' pamm(
-#'  ped_status ~ s(tend) + complications,
-#'  data = tumor[1:100, ],
-#' trafo_args = list(formula = Surv(days, status)~complications))
+#' ## Deprecated: trafo_args inline transformation (use as_ped() instead)
+#' # ped2 <- as_ped(tumor[1:100, ], Surv(days, status) ~ complications)
+#' # pamm(ped_status ~ s(tend) + complications, data = ped2)
 #' @export
 pamm <- function(
   formula,
-  data       = list(),
+  data = list(),
   ...,
   trafo_args = NULL,
-  engine     = "gam") {
-
+  engine = "gam"
+) {
   dots <- list(...)
   dots$formula <- formula
-  dots$family  <- poisson()
+  dots$family <- poisson()
   if (!is.null(trafo_args)) {
+    .Deprecated(
+      msg = paste0(
+        "The 'trafo_args' argument of pamm() is deprecated and will be removed ",
+        "in a future version.\n",
+        "Please convert your data first:\n",
+        "  ped <- as_ped(data, formula = ...)\n",
+        "  pamm(formula, data = ped)"
+      )
+    )
     trafo_args$data <- data
     data <- do.call(split_data, trafo_args)
   }
-  
-  dots$data   <- data
+
+  dots$data <- data
   dots$offset <- data$offset
-  
+
   if (is.null(data$offset)) {
-    warning(paste0(deparse(substitute(data)), " does not contain an offset. PAMM assumes a risk time of 1 for all subjects"))
+    warning(paste0(
+      deparse(substitute(data)),
+      " does not contain an offset. PAMM assumes a risk time of 1 for all subjects"
+    ))
   }
 
-  pamm_fit        <- do.call(engine, dots)
+  engine_fun <- switch(
+    engine,
+    gam = mgcv::gam,
+    bam = mgcv::bam,
+    scam = scam::scam,
+    match.fun(engine)
+  )
+  pamm_fit <- do.call(engine_fun, dots)
   class(pamm_fit) <- c("pamm", class(pamm_fit))
   # pamm_fit        <- append_ped_attr(pamm_fit, data)
   pamm_fit[["trafo_args"]] <- attr(data, "trafo_args")
@@ -78,7 +95,6 @@ pamm <- function(
   pamm_fit[["attr_ped"]] <- attributes(data)[ind_attr_keep]
 
   pamm_fit
-
 }
 
 
@@ -95,9 +111,7 @@ is.pamm <- function(x) inherits(x, "pamm")
 #' @keywords internal
 #' @export
 print.pamm <- function(x, ...) {
-
   print(unpam(x), ...)
-
 }
 
 #' @rdname pamm
@@ -105,16 +119,12 @@ print.pamm <- function(x, ...) {
 #' @keywords internal
 #' @export
 summary.pamm <- function(object, ...) {
-
   summary(unpam(object), ...)
-
 }
 
 #' @rdname pamm
 #' @keywords internal
 #' @export
 plot.pamm <- function(x, ...) {
-
   plot(unpam(x), ...)
-
 }

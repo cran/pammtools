@@ -11,8 +11,9 @@ add_trans_prob(
   ci = FALSE,
   alpha = 0.05,
   nsim = 100L,
-  time_var = NULL,
+  time_var = "tend",
   interval_length = "intlen",
+  transition = "transition",
   ...
 )
 }
@@ -37,15 +38,18 @@ intervals for transition probabilities are calculated.}
 \item{alpha}{Sets the confidence intervals' \eqn{\alpha} level, Defaults to \code{0.05}}
 
 \item{nsim}{Sets the number of iterations for simulated confidence intervals.
-Defaults to \code{100L}}
+Defaults to \code{100L}. Interval bounds are empirical type-6 quantiles of
+the \code{nsim} draws; larger values of \code{nsim} yield more stable
+interval bounds.}
 
-\item{time_var}{Name of the variable used for the baseline hazard. If
-not given, defaults to \code{"tend"} for \code{\link[mgcv]{gam}} fits, else
-\code{"interval"}. The latter is assumed to be a factor, the former
-numeric.}
+\item{time_var}{Name of the variable used for the baseline hazard. Defaults
+to \code{"tend"}.}
 
 \item{interval_length}{\code{Character}, defaults to \code{"intlen"}.
 contains the interval length in \code{newdata}.}
+
+\item{transition}{\code{Character}, defaults to \code{"transition"}.
+contains the transition labels in \code{newdata}.}
 
 \item{...}{Further arguments passed to underlying methods.}
 }
@@ -54,23 +58,35 @@ contains the interval length in \code{newdata}.}
 Optionally, confidence intervals (CI) are added if \code{ci=TRUE}.
 The function builds on cumulative hazards \code{cumu_hazard} and \code{mgcv::gam} models.
 }
+\details{
+When computing transition probabilities for multiple groups, the input data must
+be grouped via \code{group_by()} before calling this function. Omitting
+\code{group_by()} will not produce an error or warning but will return
+silently incorrect results, as the transition probability will be accumulated
+over the entire dataset rather than within each group.
+
+The returned data contains one boundary row per group and transition at
+\code{time_var = 0} for plotting transition probabilities from the time
+origin. On this row, \code{trans_prob = 0}; if confidence intervals are
+requested, \code{trans_lower = trans_upper = 0}. If an interval-length
+column is present, it is set to \code{0} on the boundary row.
+}
 \examples{
-\dontshow{if (require("mstate")) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (require("mstate")) withAutoprint(\{ # examplesIf}
   data("prothr", package = "mstate")
-  prothr <- prothr |> 
+  prothr <- prothr |>
     mutate(transition = as.factor(paste0(from, "->", to))
     , treat = as.factor(treat)) |>
     filter(Tstart != Tstop, id <= 100) |> select(-trans)
   ped <- as_ped(data= prothr, formula= Surv(Tstart, Tstop, status)~ .,
     transition = "transition", id= "id", timescale  = "calendar")
-  pam <- mgcv::bam(ped_status ~ s(tend, by=transition) + transition * treat, 
-    data = ped, family = poisson(), offset = offset, 
+  pam <- mgcv::bam(ped_status ~ s(tend, by=transition) + transition * treat,
+    data = ped, family = poisson(), offset = offset,
     method = "fREML", discrete = TRUE)
-  ndf <- make_newdata(ped, tend  = unique(tend), 
-    treat  = unique(treat), 
+  ndf <- make_newdata(ped, tend  = unique(tend),
+    treat  = unique(treat),
     transition = unique(transition)) |>
     group_by(treat, transition) |>  # important!
-    arrange(treat, transition, tend) |>
     add_trans_prob(pam)
 \dontshow{\}) # examplesIf}
 }
