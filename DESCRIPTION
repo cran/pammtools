@@ -1,8 +1,8 @@
 Package: pammtools
 Title: Piece-Wise Exponential Additive Mixed Modeling Tools for
         Survival Analysis
-Version: 0.8.0
-Date: 2026-06-17
+Version: 0.8.1
+Date: 2026-08-13
 Authors@R: c(
     person("Andreas", "Bender", , "andreas.bender@stat.uni-muenchen.de", role = c("aut", "cre"), comment=c(ORCID = "0000-0001-5628-8611")),
     person("Fabian", "Scheipl", , "fabian.scheipl@stat.uni-muenchen.de", role = c("aut"), comment = c(ORCID = "0000-0001-8172-3603")),
@@ -27,16 +27,17 @@ Imports: mgcv, survival (>= 2.39-5), checkmate, magrittr, rlang, tidyr
         0.2.3), tibble, lazyeval, Formula, mvtnorm, pec, vctrs (>=
         0.3.0), scam
 Suggests: testthat, mstate, broom, etm, xgboost
-Config/Needs/website: coxme, eha, etm, scam, msm, mvna, rjags, brms,
-        xgboost, TBFmultinomial
+Config/Needs/website: carData, coxme, eha, etm, scam, msm, mvna, rjags,
+        brms, xgboost, TBFmultinomial
 License: MIT + file LICENSE
 LazyData: true
 URL: https://adibender.github.io/pammtools/
 BugReports: https://github.com/adibender/pammtools/issues
 Encoding: UTF-8
 Config/roxygen2/version: 8.0.0
+RoxygenNote: 7.3.2
 NeedsCompilation: no
-Packaged: 2026-06-22 11:37:49 UTC; abender
+Packaged: 2026-08-25 10:13:24 UTC; abender
 Author: Andreas Bender [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-5628-8611>),
   Fabian Scheipl [aut] (ORCID: <https://orcid.org/0000-0001-8172-3603>),
@@ -45,4 +46,4 @@ Author: Andreas Bender [aut, cre] (ORCID:
   Lukas Burk [ctb] (ORCID: <https://orcid.org/0000-0001-7528-3795>)
 Maintainer: Andreas Bender <andreas.bender@stat.uni-muenchen.de>
 Repository: CRAN
-Date/Publication: 2026-06-22 12:50:15 UTC
+Date/Publication: 2026-08-25 11:20:09 UTC

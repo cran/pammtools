@@ -1,3 +1,35 @@
+# pammtools 0.8.1
+
+## Enhancements
+* The cumulative post-processing functions (`add_cumu_hazard()`,
+  `add_surv_prob()`, `add_cif()` -- for both their default and `pamm_ic`
+  methods -- and `add_trans_prob()`) now **error** when `newdata` is not grouped
+  so that the time variable is unique within each group (typically a forgotten
+  `group_by()`), instead of silently accumulating cumulative quantities across
+  distinct covariate profiles / causes / transitions and returning wrong
+  curves. This generalises the guard already used for the interval-censoring
+  pooling path (and mirrors the `stopifnot()` guard in the RMST example). All
+  of these functions accept `check_grouping = FALSE` to opt out (e.g. for
+  advanced workflows that intentionally accumulate over rows with varying
+  covariates). The guard detects mis-grouping via repeated time values within
+  a group: grids built with `make_newdata()` are always caught, but hand-built
+  grids stacking profiles with *disjoint* time grids are indistinguishable
+  from a single profile with time-varying covariates and pass undetected.
+
+## Documentation
+* Standardized the headings and subheadings in the package vignettes to
+  sentence-style capitalization for consistency and readability.
+* Fixed function help page titles to follow sentence-style capitalization
+  (`as_ped`, `dplyr_verbs`, `geom_hazard`, `geom_stepribbon`, `gg_laglead`,
+  `gg_state_occupation`, `pammtools`). Also corrected typos in
+  `get_event_types` (Exctract → Extract) and `has_tdc` (timd → time).
+* Updated `pammtools.R` help page to include all available vignettes:
+  Bayesian, cumulative effects, interval-censored, model evaluation, multi-state,
+  recurrent events, shape constraints, simulations, and xgboost backend.
+* Updated website configuration (`_pkgdown.yml`) to align navbar and reference
+  section titles with vignette headlines and apply consistent sentence-style
+  capitalization throughout the documentation site.
+
 # pammtools 0.8.0
 
 This release collects all changes since the last CRAN version (0.7.4),
